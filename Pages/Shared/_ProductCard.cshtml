@@ -1,0 +1,8 @@
+@model Product
+
+<a class="product-card" asp-page="/Products/Detail" asp-route-slug="@Model.Slug">
+    <div class="photo" style="background: @Model.Tint">Photo</div>
+    <div class="product-card-name">@Model.Name</div>
+    <div class="product-card-sizes">@(string.Join(" · ", Model.Variants.Select(v => v.Label)))</div>
+    <div class="product-card-price">From @Money.Rupees(Model.FromPrice)</div>
+</a>

@@ -1,0 +1,83 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hetal Dry Fruits</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/HetalDryFruits.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="announcement">Free delivery on orders above ₹[AMOUNT] · Delivery across India</div>
+
+    <header class="site-header">
+        <div class="wrap header-inner">
+            <a class="brand" asp-area="" asp-page="/Index">HetalDryFruits</a>
+
+            <nav class="main-nav" aria-label="Main">
+                <a asp-page="/Index" asp-fragment="shop">Shop</a>
+                <a asp-page="/Index" asp-fragment="gifts">Gift boxes</a>
+                <a asp-page="/Index" asp-fragment="promise">Our promise</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-btn">Search</button>
+                <button type="button" class="icon-btn">Account</button>
+                <button type="button" class="cart-btn" aria-label="Cart, 0 items">Cart (0)</button>
+            </div>
+        </div>
+    </header>
+
+    <main role="main">
+        @RenderBody()
+    </main>
+
+    <footer id="contact" class="site-footer">
+        <div class="wrap">
+            <div class="footer-grid">
+                <div class="footer-col footer-col-wide">
+                    <div class="footer-brand">HetalDryFruits</div>
+                    <p>Dry fruits from one shop you can trust, now online.</p>
+                    <div class="news-form">
+                        <label for="news-email">Festival offers by email</label>
+                        <input id="news-email" type="email" placeholder="you@example.com" />
+                        <button type="button">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <div class="footer-heading">Shop</div>
+                    <a asp-page="/Index" asp-fragment="shop">All dry fruits</a>
+                    <a asp-page="/Index" asp-fragment="gifts">Gift boxes</a>
+                    <a asp-page="/Index" asp-fragment="shop">Bestsellers</a>
+                </div>
+
+                <div class="footer-col">
+                    <div class="footer-heading">Help</div>
+                    <a href="#contact">Track your order</a>
+                    <a href="#contact">Shipping and returns</a>
+                    <a href="#contact">FAQs</a>
+                </div>
+
+                <div class="footer-col">
+                    <div class="footer-heading">Visit or call</div>
+                    <div>[SHOP ADDRESS]</div>
+                    <div>[PHONE NUMBER]</div>
+                    <div>[EMAIL ADDRESS]</div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">&copy; @DateTime.Now.Year HetalDryFruits. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,133 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Fresh dry fruits, delivered";
+}
+
+<!-- Hero -->
+<section class="wrap hero">
+    <div class="hero-copy">
+        <div class="eyebrow">Fresh dry fruits, delivered</div>
+        <h1>Dry fruits, packed fresh and sent to your door.</h1>
+        <p class="lead">Almonds, cashews, pistachios, dates and more. Pick your pack size, pay the way you like, and we deliver across India.</p>
+        <div class="btn-row">
+            <a class="btn btn-primary" asp-page="/Index" asp-fragment="shop">Shop all dry fruits</a>
+            <a class="btn btn-outline" asp-page="/Index" asp-fragment="gifts">Build a gift box</a>
+        </div>
+        <ul class="ticks">
+            <li><partial name="_Tick" />Packing date on every pack</li>
+            <li><partial name="_Tick" />UPI, cards, cash on delivery</li>
+        </ul>
+    </div>
+    <div class="hero-media">
+        <div class="photo hero-photo">Photo: a bowl of mixed dry fruits<br />[replace with your shop photography]</div>
+    </div>
+</section>
+
+<!-- Shop by category -->
+<section id="shop" class="band band-sand">
+    <div class="wrap">
+        <h2 class="section-title">Shop by category</h2>
+
+        <div class="tabs" role="group" aria-label="Product categories">
+            @foreach (var c in Model.Categories)
+            {
+                var isActive = c.Slug == Model.ActiveCategory.Slug;
+                <a class="tab @(isActive ? "is-active" : "")"
+                   asp-page="/Index" asp-route-category="@c.Slug" asp-fragment="shop"
+                   aria-current="@(isActive ? "true" : null)">@c.Name</a>
+            }
+        </div>
+
+        <div class="shelf">
+            @if (Model.HasPrevious)
+            {
+                <a class="arrow" aria-label="Previous products"
+                   asp-page="/Index" asp-route-category="@Model.ActiveCategory.Slug"
+                   asp-route-p="@(Model.PageNumber - 1)" asp-fragment="shop">
+                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+                </a>
+            }
+            else
+            {
+                <span class="arrow is-disabled" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+                </span>
+            }
+
+            <div class="shelf-grid">
+                @foreach (var product in Model.Shelf)
+                {
+                    <partial name="_ProductCard" model="product" />
+                }
+            </div>
+
+            @if (Model.HasNext)
+            {
+                <a class="arrow" aria-label="Next products"
+                   asp-page="/Index" asp-route-category="@Model.ActiveCategory.Slug"
+                   asp-route-p="@(Model.PageNumber + 1)" asp-fragment="shop">
+                    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+                </a>
+            }
+            else
+            {
+                <span class="arrow is-disabled" aria-hidden="true">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+                </span>
+            }
+        </div>
+
+        <p class="shelf-count" aria-live="polite">Showing @Model.From to @Model.To of @Model.Total in @Model.ActiveCategory.Name</p>
+    </div>
+</section>
+
+<!-- Bestsellers -->
+<section class="band">
+    <div class="wrap">
+        <h2 class="section-title">Bestsellers</h2>
+        <div class="card-grid">
+            @foreach (var product in Model.Bestsellers)
+            {
+                <partial name="_ProductCard" model="product" />
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Gift boxes -->
+<section id="gifts" class="wrap gift-section">
+    <div class="gift">
+        <div class="gift-copy">
+            <h2>Gift boxes for every occasion</h2>
+            <p>Festivals, weddings, birthdays and office gifting. Choose a ready box or pick the dry fruits yourself.</p>
+            <div class="btn-row">
+                <a class="btn btn-gold" asp-page="/Index" asp-fragment="gifts">Explore gift boxes</a>
+            </div>
+        </div>
+        <div class="gift-media">
+            <div class="photo gift-photo">Photo: gift box<br />[replace with your own]</div>
+        </div>
+    </div>
+</section>
+
+<!-- Promise -->
+<section id="promise" class="band band-sand">
+    <div class="wrap">
+        <h2 class="section-title">What you can count on</h2>
+        <div class="promise-grid">
+            <div>
+                <div class="promise-title">Freshness first</div>
+                <p>The packing date is printed on every pack, so you know exactly what you are getting.</p>
+            </div>
+            <div>
+                <div class="promise-title">Clear sizes and prices</div>
+                <p>Choose 250 g, 500 g or 1 kg. The price updates as you choose, with nothing hidden at checkout.</p>
+            </div>
+            <div>
+                <div class="promise-title">Easy ordering</div>
+                <p>Pay by UPI or card, or choose cash on delivery. Track your order from your phone.</p>
+            </div>
+        </div>
+    </div>
+</section>
