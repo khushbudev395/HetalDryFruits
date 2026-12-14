@@ -1,0 +1,25 @@
+name: CI
+# The name that shows up in GitHub's Actions tab
+on:        #"Run this workflow when..."
+  push:
+    branches: [ main ]  #...someone pushes code to the main branch
+  pull_request:         #...someone opens a pull request to the main branch
+    branches: [ main ]
+
+  jobs:   #The list of jobs. A job is one chunk of work run on one fresh machine.
+  build:
+    runs-on: ubuntu-latest  #GitHub lends you a temporary Linux computer for the run. It is empty at the start and deleted afterwards.
+    steps:     #The tasks the job runs, in order. If one fails, the job stops and shows red.
+      - name: Check out the code
+        uses: actions/checkout@v4 #A ready-made step from GitHub that copies your repository onto that empty machine. Without it there is no code to build.
+
+      - name: Set up .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore packages #Downloads the NuGet packages the project needs.
+        run: dotnet restore
+
+      - name: Build
+        run: dotnet build --configuration Release --no-restore
