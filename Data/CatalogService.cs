@@ -11,10 +11,10 @@ public class CatalogService
 {
     public IReadOnlyList<Category> Categories { get; } = new List<Category>
     {
-        new("dry-fruits", "Dry fruits"),
+        new("dry-fruits", "Dry Fruits"),
         new("nuts", "Nuts"),
-        new("dried-fruits", "Dried fruits"),
-        new("healthy-snacks", "Healthy snacks"),
+        new("dried-fruits", "Dried Fruits"),
+        new("healthy-snacks", "Healthy Snacks"),
     };
 
     public IReadOnlyList<Product> Products { get; }
